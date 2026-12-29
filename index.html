@@ -320,6 +320,11 @@
     const MAX_PRODUCT_PRICE = 500000;
     const STORAGE_KEY = "jastip_shop_state_v1";
     const CURRENCY_RATES_TO_IDR = { KRW: 11.5, THB: 460, MYR: 3650 };
+    const CATEGORY_CURRENCY_MAP = {
+      korea: "KRW",
+      thailand: "THB",
+      malaysia: "MYR"
+    };
 
     const DEFAULT_PRODUCTS = {
       korea: [
@@ -517,6 +522,18 @@
       return rounded;
     }
 
+    function syncConverterWithCategory(cat = activeCategory) {
+      const currency = CATEGORY_CURRENCY_MAP[cat];
+      if (!currency) return;
+      const currencySelect = document.getElementById("convertCurrency");
+      const rateInput = document.getElementById("convertRate");
+      if (currencySelect) currencySelect.value = currency;
+      if (rateInput && CURRENCY_RATES_TO_IDR[currency]) {
+        rateInput.value = CURRENCY_RATES_TO_IDR[currency];
+      }
+      computeConvertedPrice();
+    }
+
     function updateTabsUI() {
       const customWrap = document.getElementById("customCategoryTabs");
       const customEntries = Object.entries(state.settings.customCategories || {});
@@ -562,6 +579,7 @@
         tab.dataset.bound = "1";
         tab.addEventListener("click", () => {
           activeCategory = tab.dataset.category;
+          syncConverterWithCategory(activeCategory);
           updateTabsUI();
           renderProducts();
           if (isAdminUnlocked) renderAdminProducts();
@@ -668,7 +686,7 @@
       document.getElementById("adminBankAccount").value = state.settings.bankAccount;
       document.getElementById("adminSummaryStatus").value = state.settings.status;
       renderAdminProducts();
-      computeConvertedPrice();
+      syncConverterWithCategory(activeCategory);
       const modal = document.getElementById("adminModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
