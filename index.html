@@ -612,14 +612,14 @@
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
               <span class="font-bold text-sm text-[#0A2540]">${formatIDR(item.price)}</span>
-              <button
-                type="button"
-                onclick="addToCart('${item.id}')"
-                ${item.stock <= 0 ? "disabled" : ""}
-                class="px-4 py-2 rounded-full bg-[#0A2540] text-white text-xs font-semibold hover:bg-[#13385c] disabled:opacity-40"
-              >
-                ${item.stock <= 0 ? "Habis" : "+ Keranjang"}
-              </button>
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <div id="convertPreviewText" class="font-semibold text-[#0A2540]">Estimasi: Rp0</div>
+              <span id="convertStatusText" class="text-emerald-700 font-medium hidden"></span>
+            </div>
+            <div class="flex gap-2">
+              <button id="fillNewProdPriceBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-semibold">Isi ke Form Baru</button>
+              <button id="applyConvertToCategoryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#00B4D8] text-[#0A2540] font-semibold">Terapkan ke Kategori Aktif</button>
             </div>
           </div>
         </article>
@@ -813,12 +813,37 @@
 
     document.getElementById("applyConvertToCategoryBtn").addEventListener("click", () => {
       const converted = computeConvertedPrice();
-      if (!converted) return;
-      state.products[activeCategory] = (state.products[activeCategory] || []).map((item) => ({
+      const statusEl = document.getElementById("convertStatusText");
+      if (!converted) {
+        if (statusEl) {
+          statusEl.textContent = "Isi harga luar negeri dulu.";
+          statusEl.className = "text-rose-600 font-medium";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+      const targetCat = Array.isArray(state.products[activeCategory]) ? activeCategory : "korea";
+      const list = state.products[targetCat] || [];
+      if (!list.length) {
+        if (statusEl) {
+          statusEl.textContent = `Kategori ${getCategoryLabel(targetCat)} masih kosong.`;
+          statusEl.className = "text-amber-700 font-medium";
+          statusEl.classList.remove("hidden");
+        }
+        return;
+      }
+      state.products[targetCat] = list.map((item) => ({
         ...item,
         price: converted
       }));
+      saveState();
       renderAdminProducts();
+      renderProducts();
+      if (statusEl) {
+        statusEl.textContent = `Diterapkan ke ${list.length} item (${formatIDR(converted)}).`;
+        statusEl.className = "text-emerald-700 font-medium";
+        statusEl.classList.remove("hidden");
+      }
     });
 
     document.getElementById("addProdBtn").addEventListener("click", () => {
