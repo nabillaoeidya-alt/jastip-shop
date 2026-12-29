@@ -1140,6 +1140,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </label>
         <p id="bundleHint" class="text-[11px] text-slate-600">Pilih minimal 5 pcs (boleh campur varian).</p>
       </div>
+
       <!-- Payment Method (QRIS, Transfer Bank & COD) -->
       <div class="space-y-2">
         <p class="text-[11px] font-bold text-slate-600">Metode Pembayaran</p>
@@ -1616,7 +1617,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
       <form id="pinForm" class="space-y-3">
         <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-bold tracking-widest focus:outline-none focus:border-[#00B4D8]">
-        <p id="pinError" class="hidden text-[11px] font-semibold text-rose-600 text-center">PIN salah.</p>
+        <p id="pinError" class="text-[11px] font-semibold text-rose-600 text-center">PIN salah.</p>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0A2540] text-white text-xs font-bold hover:bg-[#00B4D8]">
           Masuk
         </button>
@@ -1736,6 +1737,31 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   }
 ];
 
+    const DEFAULT_STORE_SETTINGS = {
+  "sellerPhone": "628999120995",
+  "bankAccount": "BCA 7615076121 a.n. Nabilla Oeidya Laurentia",
+  "bankNote": "Kirim bukti transfer ke WhatsApp setelah checkout.",
+  "brandName": "JASTIP SHOP",
+  "brandTagline": "Minimalist Store • Tangerang–Jakarta",
+  "announcementPrefix": "JASTIP SHOP • ",
+  "announcementHighlight": "Bundle 5 pcs Mediheal Rp120.000",
+  "announcementSuffix": " • Korea, Thailand & Malaysia",
+  "heroTitle": "Belanja Jastip Lebih Rapi, Langsung ke WA.",
+  "heroSubtitle": "Pilih kategori Jastip Korea, Jastip Thailand, atau Jastip Malaysia. Masukkan ke keranjang, cek total bundle, lalu checkout otomatis ke WhatsApp resmi toko.",
+  "heroCtaText": "Lihat Katalog",
+  "heroPriceHint": "Harga satuan mulai Rp25.000",
+  "summaryPaymentText": "QRIS, Transfer & COD",
+  "summaryPromoText": "5 pcs = Rp120.000",
+  "bundleLabel": "Bundle 5 pcs Mediheal (Rp120.000)",
+  "bundleHint": "Pilih minimal 5 pcs (boleh campur varian).",
+  "qrisImageUrl": "",
+  "qrisNote": "Kirim bukti pembayaran QRIS ke WhatsApp setelah checkout.",
+  "codNote": "Tersedia untuk area/ketentuan yang disepakati di WhatsApp.",
+  "enableQris": true,
+  "enableBank": true,
+  "enableCod": true
+};
+
     let products = loadProducts();
     let storeSettings = loadStoreSettings();
     let activeCategory = "korea";
@@ -1827,12 +1853,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
       } catch (e) {
-        showToast("Penyimpanan browser penuh, coba gunakan URL foto.");
+        showToast("Penyimpanan browser penuh, pakai Download HTML Resmi.");
       }
     }
 
     function loadStoreSettings() {
-      const defaults = {"sellerPhone":"628999120995","bankAccount":"BCA 7615076121 a.n. Nabilla Oeidya Laurentia","bankNote":"Kirim bukti transfer ke WhatsApp setelah checkout.","brandName":"JASTIP SHOP","brandTagline":"Minimalist Store • Tangerang–Jakarta","announcementPrefix":"JASTIP SHOP • ","announcementHighlight":"Bundle 5 pcs Mediheal Rp120.000","announcementSuffix":" • Korea, Thailand & Malaysia","heroTitle":"Belanja Jastip Lebih Rapi, Langsung ke WA.","heroSubtitle":"Pilih kategori Jastip Korea, Jastip Thailand, atau Jastip Malaysia. Masukkan ke keranjang, cek total bundle, lalu checkout otomatis ke WhatsApp resmi toko.","heroCtaText":"Lihat Katalog","heroPriceHint":"Harga satuan mulai Rp25.000","summaryPaymentText":"QRIS, Transfer & COD","summaryPromoText":"5 pcs = Rp120.000","bundleLabel":"Bundle 5 pcs Mediheal (Rp120.000)","bundleHint":"Pilih minimal 5 pcs (boleh campur varian).","qrisImageUrl":"","qrisNote":"Kirim bukti pembayaran QRIS ke WhatsApp setelah checkout.","codNote":"Tersedia untuk area/ketentuan yang disepakati di WhatsApp.","enableQris":true,"enableBank":true,"enableCod":true};
+      const defaults = JSON.parse(JSON.stringify(DEFAULT_STORE_SETTINGS));
       try {
         const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
         if (!raw) return defaults;
@@ -1856,7 +1882,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     function saveStoreSettings(nextSettings) {
       const cleanPhone = String(nextSettings.sellerPhone || SELLER_PHONE).replace(/\D/g, "") || SELLER_PHONE;
       storeSettings = {
-        ...loadStoreSettings(),
+        ...DEFAULT_STORE_SETTINGS,
+        ...storeSettings,
         ...nextSettings,
         sellerPhone: cleanPhone,
         bankAccount: String(nextSettings.bankAccount || BANK_ACCOUNT_INFO).trim() || BANK_ACCOUNT_INFO,
@@ -1864,8 +1891,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       };
       try {
         localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(storeSettings));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
       } catch (e) {
-        showToast("Catatan: gambar QRIS terlalu besar untuk localStorage, pakai Export HTML Resmi.");
+        showToast("Catatan: gambar QRIS terlalu besar untuk browser, pakai Download HTML Resmi.");
       }
     }
 
@@ -1939,7 +1967,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const checkoutBtn = document.getElementById("checkoutBtn");
       if (checkoutBtn) checkoutBtn.textContent = `Checkout via WhatsApp (${storeSettings.sellerPhone})`;
 
-      // Sync Admin Form inputs if open
       const mapVal = (id, v) => {
         const el = document.getElementById(id);
         if (el) el.value = v;
@@ -2194,7 +2221,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
 
       const message = [
-        "Halo kak, saya mau order di *JASTIP SHOP*:",
+        `Halo kak, saya mau order di *${storeSettings.brandName || "JASTIP SHOP"}*:`,
         "",
         ...lines,
         "",
@@ -2246,6 +2273,58 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         reader.onload = () => resolve(String(reader.result || ""));
         reader.onerror = () => reject(new Error("Gagal membaca file"));
         reader.readAsDataURL(file);
+      });
+    }
+
+    function collectSettingsFromAdminInputs() {
+      const getVal = (id, fallback) => {
+        const el = document.getElementById(id);
+        return el ? el.value : fallback;
+      };
+      return {
+        sellerPhone: getVal("adminStorePhone", storeSettings.sellerPhone),
+        bankAccount: getVal("adminStoreBank", storeSettings.bankAccount),
+        bankNote: getVal("adminStoreBankNote", storeSettings.bankNote),
+        enableQris: true,
+        enableBank: true,
+        enableCod: true,
+        qrisImageUrl: getVal("adminQrisUrl", storeSettings.qrisImageUrl).trim(),
+        qrisNote: getVal("adminQrisNote", storeSettings.qrisNote),
+        codNote: getVal("adminCodNote", storeSettings.codNote),
+        brandName: getVal("adminBrandName", storeSettings.brandName).trim() || "JASTIP SHOP",
+        brandTagline: getVal("adminBrandTagline", storeSettings.brandTagline).trim(),
+        announcementPrefix: getVal("adminAnnouncePrefix", storeSettings.announcementPrefix),
+        announcementHighlight: getVal("adminAnnounceHighlight", storeSettings.announcementHighlight),
+        announcementSuffix: getVal("adminAnnounceSuffix", storeSettings.announcementSuffix),
+        heroTitle: getVal("adminHeroTitle", storeSettings.heroTitle),
+        heroSubtitle: getVal("adminHeroSubtitle", storeSettings.heroSubtitle),
+        heroCtaText: getVal("adminHeroCta", storeSettings.heroCtaText),
+        heroPriceHint: getVal("adminHeroPriceHint", storeSettings.heroPriceHint),
+        summaryPaymentText: getVal("adminSummaryPayment", storeSettings.summaryPaymentText),
+        summaryPromoText: getVal("adminSummaryPromo", storeSettings.summaryPromoText),
+        bundleLabel: getVal("adminBundleLabel", storeSettings.bundleLabel),
+        bundleHint: getVal("adminBundleHint", storeSettings.bundleHint),
+      };
+    }
+
+    function collectProductsFromAdminInputs() {
+      return products.map((p) => {
+        const nameEl = document.querySelector(`[data-admin-name="${p.id}"]`);
+        if (!nameEl) return p;
+        const priceEl = document.querySelector(`[data-admin-price="${p.id}"]`);
+        const stockEl = document.querySelector(`[data-admin-stock="${p.id}"]`);
+        const edEl = document.querySelector(`[data-admin-ed="${p.id}"]`);
+        const photoEl = document.querySelector(`[data-admin-photo="${p.id}"]`);
+        const price = Math.max(0, parseInt(priceEl?.value || String(p.price), 10) || 0);
+        return {
+          ...p,
+          name: (nameEl?.value || p.name).trim(),
+          price,
+          bundleEligible: p.category === "korea" && price === DEFAULT_UNIT_PRICE,
+          stock: Math.max(0, parseInt(stockEl?.value || "0", 10) || 0),
+          ed: (edEl?.value || p.ed).trim(),
+          imageUrl: (photoEl?.value || "").trim(),
+        };
       });
     }
 
@@ -2357,8 +2436,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           if (inp) inp.value = "";
           showToast("QRIS dikosongkan (klik Simpan)");
         });
-
-        applyStoreSettingsUI();
       }
 
       const filteredAdminProducts = products.filter((p) => p.category === activeCategory);
@@ -2412,7 +2489,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       container.querySelectorAll("[data-admin-photo]").forEach((input) => {
         input.addEventListener("input", () => {
-          const id = input.dataset.adminPhoto;
           const card = input.closest(".rounded-xl");
           const box = card?.querySelector(".w-14.h-14");
           const val = input.value.trim();
@@ -2423,7 +2499,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           }
           const status = card?.querySelector(".text-slate-400:last-child");
           if (status) status.textContent = val ? "Foto terpasang" : "SVG default";
-          void id;
         });
       });
 
@@ -2469,6 +2544,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           showToast("Produk dihapus");
         });
       });
+
+      applyStoreSettingsUI();
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -2477,15 +2554,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const params = new URLSearchParams(window.location.search);
       if (params.get("admin") === "true") unlockAdmin();
 
-      document.getElementById("bankAccNumber").textContent = BANK_ACCOUNT_INFO;
-
       renderProducts();
       updateCartUI();
       applyStoreSettingsUI();
+
       document.querySelectorAll(".category-tab").forEach((tab) => {
         tab.addEventListener("click", () => {
           activeCategory = tab.dataset.category;
           renderProducts();
+          if (isAdminUnlocked) renderAdminForm();
         });
       });
 
@@ -2618,56 +2695,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       });
 
       document.getElementById("adminSaveBtn").addEventListener("click", () => {
-        const getVal = (id, fallback) => document.getElementById(id)?.value ?? fallback;
-
-        saveStoreSettings({
-          sellerPhone: getVal("adminStorePhone", storeSettings.sellerPhone),
-          bankAccount: getVal("adminStoreBank", storeSettings.bankAccount),
-          bankNote: getVal("adminStoreBankNote", storeSettings.bankNote),
-          enableQris: true,
-          enableBank: true,
-          enableCod: true,
-          qrisImageUrl: getVal("adminQrisUrl", storeSettings.qrisImageUrl).trim(),
-          qrisNote: getVal("adminQrisNote", storeSettings.qrisNote),
-          codNote: getVal("adminCodNote", storeSettings.codNote),
-          brandName: getVal("adminBrandName", storeSettings.brandName).trim() || "JASTIP SHOP",
-          brandTagline: getVal("adminBrandTagline", storeSettings.brandTagline).trim(),
-          announcementPrefix: getVal("adminAnnouncePrefix", storeSettings.announcementPrefix),
-          announcementHighlight: getVal("adminAnnounceHighlight", storeSettings.announcementHighlight),
-          announcementSuffix: getVal("adminAnnounceSuffix", storeSettings.announcementSuffix),
-          heroTitle: getVal("adminHeroTitle", storeSettings.heroTitle),
-          heroSubtitle: getVal("adminHeroSubtitle", storeSettings.heroSubtitle),
-          heroCtaText: getVal("adminHeroCta", storeSettings.heroCtaText),
-          heroPriceHint: getVal("adminHeroPriceHint", storeSettings.heroPriceHint),
-          summaryPaymentText: getVal("adminSummaryPayment", storeSettings.summaryPaymentText),
-          summaryPromoText: getVal("adminSummaryPromo", storeSettings.summaryPromoText),
-          bundleLabel: getVal("adminBundleLabel", storeSettings.bundleLabel),
-          bundleHint: getVal("adminBundleHint", storeSettings.bundleHint),
-        });
-        applyStoreSettingsUI();
-
-        products = products.map((p) => {
-          const nameEl = document.querySelector(`[data-admin-name="${p.id}"]`);
-          if (!nameEl) return p;
-          const priceEl = document.querySelector(`[data-admin-price="${p.id}"]`);
-          const stockEl = document.querySelector(`[data-admin-stock="${p.id}"]`);
-          const edEl = document.querySelector(`[data-admin-ed="${p.id}"]`);
-          const photoEl = document.querySelector(`[data-admin-photo="${p.id}"]`);
-          const price = Math.max(0, parseInt(priceEl?.value || String(p.price), 10) || 0);
-          return {
-            ...p,
-            name: (nameEl?.value || p.name).trim(),
-            price,
-            bundleEligible: p.category === "korea" && price === DEFAULT_UNIT_PRICE,
-            stock: Math.max(0, parseInt(stockEl?.value || "0", 10) || 0),
-            ed: (edEl?.value || p.ed).trim(),
-            imageUrl: (photoEl?.value || "").trim(),
-          };
-        });
+        saveStoreSettings(collectSettingsFromAdminInputs());
+        products = collectProductsFromAdminInputs();
         saveProducts();
         renderProducts();
         renderAdminForm();
         updateCartUI();
+        applyStoreSettingsUI();
         closeDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left");
         showToast("Perubahan disimpan");
       });
@@ -2677,11 +2711,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         localStorage.removeItem(SETTINGS_STORAGE_KEY);
         LEGACY_STORAGE_KEYS.forEach((k) => localStorage.removeItem(k));
         products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-        storeSettings = {
-          sellerPhone: SELLER_PHONE,
-          bankAccount: BANK_ACCOUNT_INFO,
-          bankNote: "Kirim bukti transfer ke WhatsApp setelah checkout.",
-        };
+        storeSettings = JSON.parse(JSON.stringify(DEFAULT_STORE_SETTINGS));
         cart = {};
         renderProducts();
         renderAdminForm();
@@ -2692,7 +2722,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       document.getElementById("adminExportBtn").addEventListener("click", () => {
         try {
-          const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+          const payload = {
+            products: collectProductsFromAdminInputs(),
+            storeSettings: collectSettingsFromAdminInputs(),
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
@@ -2709,10 +2743,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       document.getElementById("adminDownloadHtmlBtn").addEventListener("click", () => {
         try {
-          const serializedProducts = JSON.stringify(products, null, 2).replace(/<\/script>/gi, "<\\/script>");
-          const clone = document.documentElement.cloneNode(true);
+          const latestSettings = {
+            ...DEFAULT_STORE_SETTINGS,
+            ...storeSettings,
+            ...collectSettingsFromAdminInputs(),
+          };
+          latestSettings.sellerPhone = String(latestSettings.sellerPhone || SELLER_PHONE).replace(/\D/g, "") || SELLER_PHONE;
+          latestSettings.bankAccount = String(latestSettings.bankAccount || BANK_ACCOUNT_INFO).trim() || BANK_ACCOUNT_INFO;
 
-          // Ensure exported HTML starts with drawers/modals closed
+          const latestProducts = collectProductsFromAdminInputs();
+          const serializedProducts = JSON.stringify(latestProducts, null, 2).replace(/<\/script>/gi, "<\\/script>");
+          const serializedSettings = JSON.stringify(latestSettings, null, 2).replace(/<\/script>/gi, "<\\/script>");
+
+          const clone = document.documentElement.cloneNode(true);
           clone.querySelector("#adminBackdrop")?.classList.add("hidden");
           clone.querySelector("#adminDrawerRoot")?.classList.add("hidden");
           clone.querySelector("#adminPanel")?.classList.add("-translate-x-full");
@@ -2729,21 +2772,21 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 `const DEFAULT_PRODUCTS = ${serializedProducts};`
               );
               updated = updated.replace(
+                /const DEFAULT_STORE_SETTINGS = \{[\s\S]*?\n    \};/,
+                `const DEFAULT_STORE_SETTINGS = ${serializedSettings};`
+              );
+              updated = updated.replace(
                 /const SELLER_PHONE = "[^"]*";/,
-                `const SELLER_PHONE = ${JSON.stringify(storeSettings.sellerPhone)};`
+                `const SELLER_PHONE = ${JSON.stringify(latestSettings.sellerPhone)};`
               );
               updated = updated.replace(
                 /const BANK_ACCOUNT_INFO = "[^"]*";/,
-                `const BANK_ACCOUNT_INFO = ${JSON.stringify(storeSettings.bankAccount)};`
-              );
-              const serializedSettings = JSON.stringify(storeSettings).replace(/<\/script>/gi, "<\\/script>");
-              updated = updated.replace(
-                /const defaults = \{[\s\S]*?\n      \};/,
-                `const defaults = ${serializedSettings};`
+                `const BANK_ACCOUNT_INFO = ${JSON.stringify(latestSettings.bankAccount)};`
               );
               s.textContent = updated;
             }
           });
+
           const htmlOut = "<!DOCTYPE html>\n" + clone.outerHTML;
           const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
           const url = URL.createObjectURL(blob);
@@ -2766,16 +2809,28 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         try {
           const text = await file.text();
           const parsed = JSON.parse(text);
-          if (!Array.isArray(parsed) || parsed.length === 0) {
+          if (Array.isArray(parsed)) {
+            if (parsed.length === 0) {
+              showToast("Format JSON tidak valid");
+              return;
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            products = loadProducts();
+          } else if (parsed && Array.isArray(parsed.products)) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed.products));
+            products = loadProducts();
+            if (parsed.storeSettings && typeof parsed.storeSettings === "object") {
+              saveStoreSettings(parsed.storeSettings);
+            }
+          } else {
             showToast("Format JSON tidak valid");
             return;
           }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-          products = loadProducts();
           cart = {};
           renderProducts();
           renderAdminForm();
           updateCartUI();
+          applyStoreSettingsUI();
           showToast("Backup JSON berhasil di-import");
         } catch (err) {
           showToast("Gagal membaca file JSON");
