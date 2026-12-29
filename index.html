@@ -412,28 +412,52 @@
       bankAccount: "BCA 1234567890 a.n. Jastip Shop"
     };
 
+    /* BAKED_STATE_SLOT */
     let state = loadState();
     let activeCategory = "korea";
     let isAdminUnlocked = false;
     let cart = [];
     let selectedPayment = "QRIS";
 
+    function getBakedState() {
+      try {
+        if (typeof BAKED_STATE !== "undefined" && BAKED_STATE) {
+          return BAKED_STATE;
+        }
+      } catch {
+        // Ignore missing BAKED_STATE in unbaked builds
+      }
+      return null;
+    }
+
     function loadState() {
+      const baked = getBakedState();
+      const baseProducts = baked?.products || DEFAULT_PRODUCTS;
+      const baseSettings = { ...DEFAULT_SETTINGS, ...(baked?.settings || {}) };
+
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { products: structuredClone(DEFAULT_PRODUCTS), settings: { ...DEFAULT_SETTINGS } };
+        if (!raw) {
+          return {
+            products: structuredClone(baseProducts),
+            settings: { ...baseSettings }
+          };
+        }
         const parsed = JSON.parse(raw);
         const mergedProducts = {
-          korea: Array.isArray(parsed.products?.korea) && parsed.products.korea.length ? parsed.products.korea : structuredClone(DEFAULT_PRODUCTS.korea),
-          thailand: Array.isArray(parsed.products?.thailand) && parsed.products.thailand.length ? parsed.products.thailand : structuredClone(DEFAULT_PRODUCTS.thailand),
-          malaysia: Array.isArray(parsed.products?.malaysia) ? parsed.products.malaysia : structuredClone(DEFAULT_PRODUCTS.malaysia)
+          korea: Array.isArray(parsed.products?.korea) && parsed.products.korea.length ? parsed.products.korea : structuredClone(baseProducts.korea || []),
+          thailand: Array.isArray(parsed.products?.thailand) && parsed.products.thailand.length ? parsed.products.thailand : structuredClone(baseProducts.thailand || []),
+          malaysia: Array.isArray(parsed.products?.malaysia) ? parsed.products.malaysia : structuredClone(baseProducts.malaysia || [])
         };
         return {
           products: mergedProducts,
-          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings || {}) }
+          settings: { ...baseSettings, ...(parsed.settings || {}) }
         };
       } catch {
-        return { products: structuredClone(DEFAULT_PRODUCTS), settings: { ...DEFAULT_SETTINGS } };
+        return {
+          products: structuredClone(baseProducts),
+          settings: { ...baseSettings }
+        };
       }
     }
 
@@ -741,10 +765,12 @@
 
     document.getElementById("adminDownloadHtmlBtn").addEventListener("click", () => {
       const embedded = JSON.stringify(state).replace(/<\/script>/gi, "<\\/script>");
-      const html = document.documentElement.outerHTML.replace(
-        "let state = loadState();",
-        `const BAKED_STATE = ${embedded}; let state = BAKED_STATE; localStorage.setItem(STORAGE_KEY, JSON.stringify(state));`
-      );
+      const bakedSnippet = `const BAKED_STATE = ${embedded};`;
+      const sourceHtml = document.documentElement.outerHTML;
+      const slotPattern = /\/\* BAKED_STATE_SLOT \*\/[\s\S]*?(?=let state = loadState\(\);)/;
+      const html = slotPattern.test(sourceHtml)
+        ? sourceHtml.replace(slotPattern, `/* BAKED_STATE_SLOT */\n    ${bakedSnippet}\n    `)
+        : sourceHtml.replace("let state = loadState();", `${bakedSnippet}\n    let state = loadState();`);
       const blob = new Blob(["<!DOCTYPE html>\n" + html], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
