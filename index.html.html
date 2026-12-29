@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JASTIP SHOP — Curated K-Beauty & Jastip</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: '#0A2540',
+            aqua: '#00B4D8',
+            'aqua-soft': '#E6F7FB',
+            milk: '#FAF9F6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9F6;
+      color: #0A2540;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="bg-[#FAF9F6] text-[#0A2540] antialiased min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-[#0A2540] text-white text-[11px] sm:text-xs font-medium tracking-wide py-2 px-4 text-center">
+    <span>JASTIP SHOP • </span>
+    <span class="text-[#00B4D8] font-semibold">Bundle 5 pcs Mediheal Rp120.000</span>
+    <span class="hidden sm:inline"> • Korea, Thailand &amp; Malaysia</span>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3 min-w-0 group">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#0A2540] text-white text-sm font-extrabold tracking-widest shrink-0 group-hover:bg-[#00B4D8] transition-colors">
+          J
+        </span>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-extrabold tracking-[0.14em] text-[#0A2540] truncate">
+            JASTIP SHOP
+          </div>
+          <p class="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#00B4D8] truncate">
+            Minimalist Store • Tangerang–Jakarta
+          </p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Hidden Admin Button (only visible after PIN / ?admin=true) -->
+        <button
+          id="openAdminBtn"
+          type="button"
+          class="hidden items-center gap-1.5 px-3 py-2 rounded-full border border-[#00B4D8] bg-[#E6F7FB] text-[#0A2540] text-xs font-semibold hover:bg-[#00B4D8] hover:text-white transition-colors"
+        >
+          <span>Edit Stok &amp; Foto</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="openCartBtn"
+          type="button"
+          aria-label="Buka Keranjang Belanja"
+          class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0A2540] text-white text-xs sm:text-sm font-semibold hover:bg-[#133a61] active:scale-[0.98] transition-all shadow-sm"
+        >
+          <svg class="w-4 h-4 text-[#00B4D8]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span
+            id="cartCountBadge"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#00B4D8] text-[#0A2540] text-[11px] font-extrabold"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-6">
+      <div class="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="max-w-xl space-y-4">
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#0A2540] leading-tight">
+            Belanja Jastip Lebih Rapi, <span class="text-[#00B4D8]">Langsung ke WA.</span>
+          </h1>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Pilih kategori <strong>Jastip Korea</strong>, <strong>Jastip Thailand</strong>, atau <strong>Jastip Malaysia</strong>.
+            Masukkan ke keranjang, cek total bundle, lalu checkout otomatis ke WhatsApp resmi toko.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#katalog" class="px-5 py-3 rounded-xl bg-[#0A2540] text-white text-xs sm:text-sm font-bold hover:bg-[#00B4D8] transition-colors">
+              Lihat Katalog
+            </a>
+            <span class="text-xs text-slate-500">
+              Harga satuan mulai <strong class="text-[#0A2540]">Rp25.000</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-72 rounded-2xl bg-[#FAF9F6] border border-slate-200/80 p-5 space-y-3">
+          <div class="text-[10px] font-bold uppercase tracking-widest text-[#00B4D8]">Ringkasan Toko</div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500">WhatsApp Resmi</span>
+            <span class="font-bold text-[#0A2540]">628999120995</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500">Pembayaran</span>
+            <span class="font-bold text-[#0A2540]">QRIS &amp; Transfer</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-500">Promo Korea</span>
+            <span class="font-bold text-[#00B4D8]">5 pcs = Rp120.000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Grid -->
+    <section id="katalog" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-[#00B4D8]">Catalog by Country</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#0A2540] tracking-tight mt-0.5">
+            Pilihan Jastip
+          </h2>
+        </div>
+        <p class="text-xs text-slate-500">
+          Klik <strong class="text-[#0A2540]">Add to Cart</strong> untuk mengumpulkan pesanan.
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div
+        id="categoryTabs"
+        role="tablist"
+        aria-label="Kategori Negara Jastip"
+        class="flex flex-wrap items-center gap-2 mb-7 border-b border-slate-200/90 pb-3"
+      >
+        <button
+          type="button"
+          role="tab"
+          data-category="korea"
+          aria-selected="true"
+          class="category-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#0A2540] text-white shadow-sm"
+        >
+          Jastip Korea
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-category="thailand"
+          aria-selected="false"
+          class="category-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-[#00B4D8] hover:text-[#0A2540]"
+        >
+          Jastip Thailand
+        </button>
+        <button
+          type="button"
+          role="tab"
+          data-category="malaysia"
+          aria-selected="false"
+          class="category-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-[#00B4D8] hover:text-[#0A2540]"
+        >
+          Jastip Malaysia
+        </button>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>© <span id="yearText"></span> JASTIP SHOP. Semua hak dilindungi.</p>
+      <div class="flex items-center gap-3">
+        <span>WA Resmi: <strong class="text-[#0A2540]">628999120995</strong></span>
+        <button
+          id="adminDotTrigger"
+          type="button"
+          aria-label="Admin Access"
+          class="w-3 h-3 rounded-full bg-slate-300 hover:bg-[#00B4D8] transition-colors"
+          title="Admin"
+        ></button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Backdrop & Drawer -->
+  <div id="cartOverlay" class="hidden fixed inset-0 z-40 bg-[#0A2540]/40 backdrop-blur-xs"></div>
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col translate-x-full transition-transform duration-300"
+  >
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-[#FAF9F6]">
+      <div>
+        <h2 class="text-base font-extrabold text-[#0A2540]">Keranjang Belanja</h2>
+        <p id="cartSubtitle" class="text-[11px] text-slate-500">0 item dipilih</p>
+      </div>
+      <button id="closeCartBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-[#0A2540] hover:border-[#00B4D8]">
+        Tutup
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+      <div id="cartEmptyState" class="rounded-2xl border border-dashed border-slate-200 bg-[#FAF9F6] p-6 text-center">
+        <p class="text-sm font-bold text-[#0A2540]">Keranjang masih kosong</p>
+        <p class="text-xs text-slate-500 mt-1">Pilih produk di katalog untuk mulai belanja.</p>
+      </div>
+      <div id="cartItemsList" class="space-y-2.5"></div>
+
+      <!-- Bundle Toggle -->
+      <div class="rounded-xl border border-[#00B4D8]/30 bg-[#E6F7FB]/60 p-3.5 space-y-1.5">
+        <label class="flex items-center justify-between gap-3 cursor-pointer">
+          <span class="text-xs font-bold text-[#0A2540]">Bundle 5 pcs Mediheal (Rp120.000)</span>
+          <input id="bundleToggle" type="checkbox" checked class="w-4 h-4 accent-[#0A2540]" />
+        </label>
+        <p id="bundleHint" class="text-[11px] text-slate-600">Pilih minimal 5 pcs (boleh campur varian).</p>
+      </div>
+
+      <!-- Buyer Info -->
+      <div class="space-y-2.5">
+        <div>
+          <label for="buyerName" class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pembeli</label>
+          <input id="buyerName" type="text" placeholder="Contoh: Nadia" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#00B4D8]" />
+        </div>
+        <div>
+          <label for="buyerNote" class="block text-[11px] font-bold text-slate-600 mb-1">Catatan / Pengiriman</label>
+          <input id="buyerNote" type="text" placeholder="Contoh: Sameday Tangerang / Alamat" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-[#00B4D8]" />
+        </div>
+      </div>
+
+      <!-- Payment Method (QRIS & Transfer Bank only) -->
+      <div class="space-y-2">
+        <p class="text-[11px] font-bold text-slate-600">Metode Pembayaran</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-payment="QRIS" class="payment-btn py-3 px-3 rounded-xl border-2 border-[#0A2540] bg-[#0A2540] text-white text-xs font-bold">
+            QRIS
+          </button>
+          <button type="button" data-payment="Transfer Bank" class="payment-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold">
+            Transfer Bank
+          </button>
+        </div>
+        <div id="bankDetailsBox" class="hidden rounded-xl border border-slate-200 bg-[#FAF9F6] p-3 text-xs space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500">Rekening Toko:</span>
+            <button id="copyBankBtn" type="button" class="text-[11px] font-bold text-[#00B4D8] hover:underline">Salin No. Rek</button>
+          </div>
+          <p id="bankAccNumber" class="font-extrabold text-[#0A2540]">BCA 1234567890 a.n. Jastip Shop</p>
+          <p class="text-[10px] text-slate-500">Kirim bukti transfer ke WhatsApp setelah checkout.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Summary & Checkout -->
+    <div class="border-t border-slate-200 bg-[#FAF9F6] px-5 py-4 space-y-3">
+      <div class="space-y-1 text-xs">
+        <div class="flex justify-between text-slate-500">
+          <span>Jumlah Item</span>
+          <span id="summaryQty" class="font-bold text-[#0A2540]">0</span>
+        </div>
+        <div class="flex justify-between text-slate-500">
+          <span>Subtotal</span>
+          <span id="summarySubtotal" class="font-bold text-[#0A2540]">Rp0</span>
+        </div>
+        <div id="summaryDiscountRow" class="hidden flex justify-between text-emerald-700 font-semibold">
+          <span>Hemat Bundle</span>
+          <span id="summaryDiscount">-Rp0</span>
+        </div>
+        <div class="flex justify-between text-sm font-extrabold text-[#0A2540] pt-1 border-t border-slate-200">
+          <span>Total Bayar</span>
+          <span id="summaryTotal">Rp0</span>
+        </div>
+      </div>
+
+      <button
+        id="checkoutBtn"
+        type="button"
+        disabled
+        class="w-full py-3 rounded-xl bg-[#0A2540] text-white text-xs sm:text-sm font-bold hover:bg-[#00B4D8] disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
+      >
+        Checkout via WhatsApp (628999120995)
+      </button>
+    </div>
+  </aside>
+
+  <!-- Admin Drawer Backdrop & Panel -->
+  <div id="adminBackdrop" class="hidden fixed inset-0 z-40 bg-[#0A2540]/40 backdrop-blur-xs"></div>
+  <div id="adminDrawerRoot" class="hidden fixed inset-0 z-50 pointer-events-none">
+    <aside
+      id="adminPanel"
+      class="pointer-events-auto fixed top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl border-r border-slate-200 flex flex-col -translate-x-full transition-transform duration-300"
+    >
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-[#FAF9F6]">
+        <div>
+          <h2 class="text-base font-extrabold text-[#0A2540]">Admin Katalog</h2>
+          <p class="text-[11px] text-slate-500">Edit stok, ED, harga, foto &amp; tambah produk</p>
+        </div>
+        <button id="adminCloseBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-[#0A2540]">
+          Tutup
+        </button>
+      </div>
+
+      <div id="adminItemsContainer" class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <!-- Add New Product -->
+        <div class="rounded-2xl border border-[#00B4D8]/40 bg-[#E6F7FB]/60 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-[#0A2540] uppercase tracking-wider">Tambah Produk Baru</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="newProdCategory" class="block text-[10px] font-semibold text-slate-600 mb-1">Kategori</label>
+              <select id="newProdCategory" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0A2540]">
+                <option value="korea">Jastip Korea</option>
+                <option value="thailand">Jastip Thailand</option>
+                <option value="malaysia">Jastip Malaysia</option>
+              </select>
+            </div>
+            <div>
+              <label for="newProdPrice" class="block text-[10px] font-semibold text-slate-600 mb-1">Harga (Rp)</label>
+              <input id="newProdPrice" type="number" min="0" step="500" value="25000" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0A2540]" />
+            </div>
+          </div>
+          <div>
+            <label for="newProdName" class="block text-[10px] font-semibold text-slate-600 mb-1">Nama Produk</label>
+            <input id="newProdName" type="text" placeholder="Contoh: Torriden Dive-In Serum" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs text-[#0A2540]" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="newProdStock" class="block text-[10px] font-semibold text-slate-600 mb-1">Stok</label>
+              <input id="newProdStock" type="number" min="0" value="5" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-[#0A2540]" />
+            </div>
+            <div>
+              <label for="newProdEd" class="block text-[10px] font-semibold text-slate-600 mb-1">ED / Batch</label>
+              <input id="newProdEd" type="text" placeholder="ED 2027/12" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs text-[#0A2540]" />
+            </div>
+          </div>
+          <div>
+            <label for="newProdUrl" class="block text-[10px] font-semibold text-slate-600 mb-1">URL Foto (Opsional)</label>
+            <input id="newProdUrl" type="url" placeholder="https://..." class="w-full px-2.5 py-2 rounded-lg border border-slate-200 bg-white text-xs text-[#0A2540]" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="flex-1 inline-flex items-center justify-center px-3 py-2 rounded-lg border border-slate-200 bg-white text-[11px] font-semibold text-[#0A2540] hover:border-[#00B4D8] cursor-pointer">
+              <span>Upload Foto</span>
+              <input id="newProdFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="addProductBtn" type="button" class="px-4 py-2 rounded-lg bg-[#0A2540] text-white text-[11px] font-bold hover:bg-[#00B4D8]">
+              + Tambah
+            </button>
+          </div>
+          <p id="newProdPreviewLabel" class="text-[10px] text-slate-500 truncate"></p>
+        </div>
+
+        <!-- Editable Products List -->
+        <div id="adminProductList" class="space-y-3"></div>
+      </div>
+
+      <div class="border-t border-slate-200 bg-[#FAF9F6] px-5 py-4 flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <button id="adminResetBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:text-rose-600">
+            Reset
+          </button>
+          <button id="adminExportBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0A2540] hover:border-[#00B4D8]">
+            Export JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-[#0A2540] hover:border-[#00B4D8] cursor-pointer">
+            <span>Import</span>
+            <input id="adminImportInput" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="adminSaveBtn" type="button" class="flex-1 py-2 rounded-xl bg-[#0A2540] text-white text-xs font-bold hover:bg-[#00B4D8]">
+            Simpan
+          </button>
+        </div>
+        <button id="adminDownloadHtmlBtn" type="button" class="w-full py-2.5 rounded-xl border border-[#00B4D8] bg-[#E6F7FB] text-[#0A2540] text-xs font-extrabold hover:bg-[#00B4D8] hover:text-white transition-colors">
+          Download HTML Resmi (Tanam Foto &amp; Stok)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PIN Modal -->
+  <div id="pinModal" class="hidden fixed inset-0 z-50 bg-[#0A2540]/50 backdrop-blur-xs items-center justify-center p-4">
+    <div class="w-full max-w-xs rounded-2xl bg-white border border-slate-200 p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-extrabold text-[#0A2540]">PIN Admin</h3>
+        <button id="closePinBtn" type="button" class="text-xs font-bold text-slate-400 hover:text-[#0A2540]">✕</button>
+      </div>
+      <form id="pinForm" class="space-y-3">
+        <input
+          id="pinInput"
+          type="password"
+          inputmode="numeric"
+          placeholder="Masukkan PIN"
+          class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm text-center font-bold tracking-widest focus:outline-none focus:border-[#00B4D8]"
+        />
+        <p id="pinError" class="hidden text-[11px] font-semibold text-rose-600 text-center">PIN salah.</p>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0A2540] text-white text-xs font-bold hover:bg-[#00B4D8]">
+          Masuk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#0A2540] text-white text-xs font-semibold shadow-lg opacity-0 translate-y-2 transition-all duration-200"
+  ></div>
+
+  <script>
+    // Locked Seller WhatsApp Number
+    const SELLER_PHONE = "628999120995";
+    const BANK_ACCOUNT_INFO = "BCA 1234567890 a.n. Jastip Shop";
+    const ADMIN_PIN = "2911";
+    const STORAGE_KEY = "jastip_shop_catalog_v3";
+    const LEGACY_STORAGE_KEYS = [
+      "jastip_shop_catalog_v2",
+      "jastip_shop_catalog_v1",
+      "mediheal_catalog_v1",
+    ];
+    const DEFAULT_UNIT_PRICE = 25000;
+    const BUNDLE_SIZE = 5;
+    const BUNDLE_PRICE = 120000;
+
+    const CATEGORY_LABELS = {
+      korea: "Jastip Korea",
+      thailand: "Jastip Thailand",
+      malaysia: "Jastip Malaysia",
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "thailand-1798561605537",
+        category: "thailand",
+        name: "POY SIAN Inhaler",
+        benefit: "Jastip Thailand Pick",
+        price: 30000,
+        bundleEligible: false,
+        accent: "#0F766E",
+        softBg: "#E6F7FB",
+        stock: 5,
+        ed: "2029/09",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRseWRGDlIdWYdEdNUZ3ZGyu0DpdL_ZyNB_W4AK75acwg&s=10",
+        code: "TH",
+      },
+      {
+        id: "kr-teatree",
+        category: "korea",
+        name: "Mediheal Teatree Essential Mask Calming Moisture",
+        benefit: "Calming & Oil Control",
+        price: 25000,
+        bundleEligible: true,
+        accent: "#2E9E76",
+        softBg: "#ECF8F3",
+        stock: 10,
+        ed: "ED 2027/08",
+        imageUrl: "https://mediheal.com/cdn/shop/files/mh-pdp-teatree-essential-mask-calming-moisture-01-intro.jpg?v=1794029139&width=900",
+        code: "TT",
+      },
+      {
+        id: "kr-nmf",
+        category: "korea",
+        name: "Mediheal Hyaluronate Essential Mask Ultra Hydration",
+        benefit: "Deep Hydration & Pore Care",
+        price: 25000,
+        bundleEligible: true,
+        accent: "#0077B6",
+        softBg: "#EBF6FC",
+        stock: 8,
+        ed: "ED 2027/09",
+        imageUrl: "https://mediheal.com/cdn/shop/files/mh-pdp-hyaluronate-essential-mask-ultra-hydration-01-intro.jpg?v=1794029139&width=900",
+        code: "NMF",
+      },
+      {
+        id: "kr-collagen",
+        category: "korea",
+        name: "Mediheal Collagen Skin Firming Essential Mask Core Firming",
+        benefit: "Firming & Elasticity",
+        price: 25000,
+        bundleEligible: true,
+        accent: "#D97706",
+        softBg: "#FEF7EC",
+        stock: 7,
+        ed: "ED 2027/07",
+        imageUrl: "https://mediheal.com/cdn/shop/files/mh-pdp-skin-firming-essential-mask-core-firming-01-intro.jpg?v=1794029139&width=900",
+        code: "CL",
+      },
+      {
+        id: "kr-vita",
+        category: "korea",
+        name: "Mediheal Rose PDRN Essential Mask Healthy Glow",
+        benefit: "Brightening & Radiance",
+        price: 25000,
+        bundleEligible: true,
+        accent: "#00B4D8",
+        softBg: "#E6F7FB",
+        stock: 6,
+        ed: "ED 2027/10",
+        imageUrl: "https://mediheal.com/cdn/shop/files/mh-pdp-rose-pdrn-essential-mask-healthy-glow-01-intro.jpg?v=1794029183&width=900",
+        code: "VT",
+      },
+      {
+        id: "kr-madecassoside",
+        category: "korea",
+        name: "Mediheal Madecassoside Essential Mask Blemish Repair",
+        benefit: "Soothing & Blemish Repair",
+        price: 25000,
+        bundleEligible: true,
+        accent: "#0F766E",
+        softBg: "#EDFAF8",
+        stock: 9,
+        ed: "ED 2027/11",
+        imageUrl: "https://cdn.shopify.com/s/files/1/0053/9033/6034/files/01_65e9fa98-5b53-4196-847a-7677431be452.jpg?v=1786640169",
+        code: "MD",
+      },
+    ];
+
+    let products = loadProducts();
+    let activeCategory = "korea";
+    let pendingNewImageData = "";
+    let cart = {};
+    let selectedPayment = "QRIS";
+    let isAdminUnlocked = false;
+    let toastTimer = null;
+
+    function formatRupiah(amount) {
+      return "Rp" + Number(amount || 0).toLocaleString("id-ID");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    function loadProducts() {
+      try {
+        let saved = localStorage.getItem(STORAGE_KEY);
+        let migratedFromLegacy = false;
+
+        if (!saved) {
+          for (const legacyKey of LEGACY_STORAGE_KEYS) {
+            const legacyRaw = localStorage.getItem(legacyKey);
+            if (legacyRaw) {
+              saved = legacyRaw;
+              migratedFromLegacy = true;
+              break;
+            }
+          }
+        }
+
+        if (!saved) return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed) || parsed.length === 0) return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+
+        const normalized = parsed.map((item) => ({
+          id: String(item.id),
+          category: ["korea", "thailand", "malaysia"].includes(item.category) ? item.category : "korea",
+          name: String(item.name || "Produk Jastip"),
+          benefit: String(item.benefit || "Curated Selection"),
+          price: Math.max(0, Number(item.price ?? DEFAULT_UNIT_PRICE)),
+          bundleEligible: Boolean(item.bundleEligible ?? (item.category === "korea")),
+          accent: item.accent || "#00B4D8",
+          softBg: item.softBg || "#E6F7FB",
+          stock: Math.max(0, Number(item.stock ?? 0)),
+          ed: String(item.ed || "Ready Stock"),
+          imageUrl: String(item.imageUrl || ""),
+          code: String(item.code || "JS"),
+        }));
+
+        if (migratedFromLegacy) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+          } catch (e) {
+            // Ignore quota errors during migration
+          }
+        }
+
+        return normalized;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      }
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      } catch (e) {
+        showToast("Penyimpanan browser penuh, coba gunakan URL foto.");
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 1900);
+    }
+
+    function createArtworkSVG(product) {
+      const countryBadge = (CATEGORY_LABELS[product.category] || "Jastip").replace("Jastip ", "").toUpperCase();
+      return `
+        <svg viewBox="0 0 180 220" class="w-36 h-44 drop-shadow-sm transition-transform duration-300 group-hover:-translate-y-1" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="14" width="144" height="192" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <line x1="18" y1="32" x2="162" y2="32" stroke="#E2E8F0" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <rect x="30" y="46" width="120" height="128" rx="10" fill="${product.softBg}"/>
+          <circle cx="90" cy="96" r="28" fill="#FFFFFF" stroke="${product.accent}" stroke-width="2" stroke-opacity="0.25"/>
+          <path d="M90 78C90 78 76 94 76 102C76 109.732 82.268 116 90 116C97.732 116 104 109.732 104 102C104 94 90 78 90 78Z" fill="${product.accent}" fill-opacity="0.18" stroke="${product.accent}" stroke-width="2"/>
+          <text x="90" y="144" text-anchor="middle" fill="#0A2540" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="1.4">${escapeHtml(countryBadge)}</text>
+          <text x="90" y="160" text-anchor="middle" fill="${product.accent}" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8">${escapeHtml(product.code)} • JASTIP</text>
+          <rect x="52" y="185" width="76" height="4" rx="2" fill="#E2E8F0"/>
+        </svg>
+      `;
+    }
+
+    function updateTabsUI() {
+      document.querySelectorAll(".category-tab").forEach((tab) => {
+        const isActive = tab.dataset.category === activeCategory;
+        tab.setAttribute("aria-selected", String(isActive));
+        tab.className = isActive
+          ? "category-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-[#0A2540] text-white shadow-sm"
+          : "category-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:border-[#00B4D8] hover:text-[#0A2540]";
+      });
+    }
+
+    function renderProducts() {
+      updateTabsUI();
+      const grid = document.getElementById("productGrid");
+      const filtered = products.filter((p) => p.category === activeCategory);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center">
+            <p class="text-sm font-bold text-[#0A2540]">Belum ada produk di ${escapeHtml(CATEGORY_LABELS[activeCategory])}</p>
+            <p class="text-xs text-slate-500 mt-1">Buka panel Admin untuk menambahkan item baru.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((product) => {
+        const inStock = product.stock > 0;
+        const hasPhoto = Boolean(product.imageUrl && product.imageUrl.trim() !== "");
+        const artwork = hasPhoto
+          ? `<img src="${escapeAttr(product.imageUrl)}" alt="${escapeAttr(product.name)}" class="w-full h-44 object-cover rounded-xl transition-transform duration-300 group-hover:scale-105" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div style="display:none" class="items-center justify-center">${createArtworkSVG(product)}</div>`
+          : createArtworkSVG(product);
+
+        return `
+          <article class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-[#00B4D8]/60 transition-all flex flex-col">
+            <div class="relative pt-6 pb-5 px-4 flex items-center justify-center bg-gradient-to-b from-[#FAF9F6] to-white border-b border-slate-100">
+              <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-bold ${
+                inStock ? "bg-[#E6F7FB] text-[#0A2540]" : "bg-slate-100 text-slate-400"
+              }">
+                ${inStock ? `Sisa ${product.stock}` : "Habis"}
+              </span>
+              <span class="absolute top-3 right-3 inline-flex items-center px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-slate-500">
+                ${escapeHtml(product.ed)}
+              </span>
+              <div class="w-full h-44 flex items-center justify-center overflow-hidden">
+                ${artwork}
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col">
+              <p class="text-[11px] font-semibold text-[#00B4D8] tracking-wide uppercase">${escapeHtml(product.benefit)}</p>
+              <h3 class="text-base font-bold text-[#0A2540] mt-1 leading-snug">${escapeHtml(product.name)}</h3>
+              <div class="mt-auto pt-4 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-lg font-extrabold text-[#0A2540] tabular-nums">${formatRupiah(product.price)}</span>
+                  <span class="text-[11px] text-slate-400 block -mt-0.5">per pcs</span>
+                </div>
+                <button
+                  type="button"
+                  data-add="${product.id}"
+                  ${!inStock ? "disabled" : ""}
+                  class="add-to-cart-btn inline-flex items-center justify-center px-4 py-2.5 rounded-xl text-xs font-bold transition-colors ${
+                    inStock ? "bg-[#0A2540] text-white hover:bg-[#00B4D8]" : "bg-slate-100 text-slate-400 cursor-not-allowed"
+                  }"
+                >
+                  ${inStock ? "Add to Cart" : "Sold Out"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".add-to-cart-btn").forEach((btn) => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.add));
+      });
+    }
+
+    function getTotalQty() {
+      return Object.values(cart).reduce((sum, q) => sum + q, 0);
+    }
+
+    function calculatePricing() {
+      const totalQty = getTotalQty();
+      const useBundle = document.getElementById("bundleToggle").checked;
+      let subtotal = 0;
+      let eligibleQty = 0;
+      let eligibleRegular = 0;
+
+      Object.entries(cart).forEach(([id, qty]) => {
+        if (qty <= 0) return;
+        const p = products.find((item) => item.id === id);
+        const unitPrice = p ? Number(p.price || DEFAULT_UNIT_PRICE) : DEFAULT_UNIT_PRICE;
+        const lineTotal = unitPrice * qty;
+        subtotal += lineTotal;
+        if (p && p.bundleEligible && unitPrice === DEFAULT_UNIT_PRICE) {
+          eligibleQty += qty;
+          eligibleRegular += lineTotal;
+        }
+      });
+
+      if (!useBundle || eligibleQty < BUNDLE_SIZE) {
+        return { totalQty, subtotal, total: subtotal, discount: 0 };
+      }
+
+      const bundles = Math.floor(eligibleQty / BUNDLE_SIZE);
+      const remainder = eligibleQty % BUNDLE_SIZE;
+      const eligibleDiscounted = bundles * BUNDLE_PRICE + remainder * DEFAULT_UNIT_PRICE;
+      const discount = Math.max(0, eligibleRegular - eligibleDiscounted);
+      return { totalQty, subtotal, total: subtotal - discount, discount };
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product || product.stock <= 0) return;
+      const current = cart[productId] || 0;
+      if (current >= product.stock) {
+        showToast(`Maksimal stok ${product.name} (${product.stock} pcs)`);
+        return;
+      }
+      cart[productId] = current + 1;
+      updateCartUI();
+      showToast(`${product.name} ditambahkan`);
+    }
+
+    function changeCartQty(productId, delta) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      const next = (cart[productId] || 0) + delta;
+      if (next <= 0) delete cart[productId];
+      else if (next > product.stock) {
+        showToast(`Maksimal stok tersedia ${product.stock} pcs`);
+        return;
+      } else cart[productId] = next;
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      delete cart[productId];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const pricing = calculatePricing();
+      document.getElementById("cartCountBadge").textContent = pricing.totalQty;
+      document.getElementById("cartSubtitle").textContent = `${pricing.totalQty} item dipilih`;
+
+      const emptyState = document.getElementById("cartEmptyState");
+      const list = document.getElementById("cartItemsList");
+      const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+
+      if (entries.length === 0) {
+        emptyState.classList.remove("hidden");
+        list.innerHTML = "";
+      } else {
+        emptyState.classList.add("hidden");
+        list.innerHTML = entries.map(([id, qty]) => {
+          const p = products.find((item) => item.id === id);
+          if (!p) return "";
+          return `
+            <div class="rounded-xl border border-slate-200 bg-white p-3 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold text-[#00B4D8] uppercase">${escapeHtml(CATEGORY_LABELS[p.category] || "")}</p>
+                <p class="text-xs font-bold text-[#0A2540] truncate">${escapeHtml(p.name)}</p>
+                <p class="text-[11px] text-slate-500">${formatRupiah(p.price)} × ${qty}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-dec="${id}" class="cart-dec w-7 h-7 rounded-lg border border-slate-200 text-xs font-bold">-</button>
+                <span class="w-5 text-center text-xs font-bold">${qty}</span>
+                <button type="button" data-inc="${id}" class="cart-inc w-7 h-7 rounded-lg border border-slate-200 text-xs font-bold">+</button>
+                <button type="button" data-rem="${id}" class="cart-rem ml-1 text-xs font-bold text-rose-500">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        list.querySelectorAll(".cart-dec").forEach((b) => b.addEventListener("click", () => changeCartQty(b.dataset.dec, -1)));
+        list.querySelectorAll(".cart-inc").forEach((b) => b.addEventListener("click", () => changeCartQty(b.dataset.inc, 1)));
+        list.querySelectorAll(".cart-rem").forEach((b) => b.addEventListener("click", () => removeFromCart(b.dataset.rem)));
+      }
+
+      document.getElementById("summaryQty").textContent = `${pricing.totalQty} pcs`;
+      document.getElementById("summarySubtotal").textContent = formatRupiah(pricing.subtotal);
+      document.getElementById("summaryTotal").textContent = formatRupiah(pricing.total);
+
+      const discountRow = document.getElementById("summaryDiscountRow");
+      if (pricing.discount > 0) {
+        discountRow.classList.remove("hidden");
+        document.getElementById("summaryDiscount").textContent = `-${formatRupiah(pricing.discount)}`;
+      } else {
+        discountRow.classList.add("hidden");
+      }
+
+      document.getElementById("checkoutBtn").disabled = pricing.totalQty === 0;
+    }
+
+    function handleCheckout() {
+      const pricing = calculatePricing();
+      if (pricing.totalQty === 0) return;
+      const buyerName = document.getElementById("buyerName").value.trim() || "-";
+      const buyerNote = document.getElementById("buyerNote").value.trim() || "-";
+
+      const lines = Object.entries(cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([id, qty]) => {
+          const p = products.find((item) => item.id === id);
+          const unitPrice = p ? Number(p.price || DEFAULT_UNIT_PRICE) : DEFAULT_UNIT_PRICE;
+          const catLabel = p ? CATEGORY_LABELS[p.category] || "" : "";
+          return `- [${catLabel}] ${p ? p.name : id}: ${qty} pcs (${formatRupiah(qty * unitPrice)})`;
+        });
+
+      const message = [
+        "Halo kak, saya mau order di *JASTIP SHOP*:",
+        "",
+        ...lines,
+        "",
+        `Total Item: ${pricing.totalQty} pcs`,
+        pricing.discount > 0 ? `Hemat Bundle: -${formatRupiah(pricing.discount)}` : null,
+        `Total Bayar: *${formatRupiah(pricing.total)}*`,
+        `Metode Bayar: ${selectedPayment}`,
+        `Nama: ${buyerName}`,
+        `Catatan: ${buyerNote}`,
+      ].filter(Boolean).join("\n");
+
+      const waUrl = `https://api.whatsapp.com/send?phone=${encodeURIComponent(SELLER_PHONE)}&text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function openDrawer(rootId, backdropId, panelId, side) {
+      document.getElementById(backdropId).classList.remove("hidden");
+      const root = document.getElementById(rootId);
+      if (root) root.classList.remove("hidden");
+      const panel = document.getElementById(panelId);
+      requestAnimationFrame(() => {
+        panel.classList.remove(side === "left" ? "-translate-x-full" : "translate-x-full");
+      });
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeDrawer(rootId, backdropId, panelId, side) {
+      const panel = document.getElementById(panelId);
+      panel.classList.add(side === "left" ? "-translate-x-full" : "translate-x-full");
+      setTimeout(() => {
+        document.getElementById(backdropId).classList.add("hidden");
+        const root = document.getElementById(rootId);
+        if (root) root.classList.add("hidden");
+      }, 220);
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function unlockAdmin() {
+      isAdminUnlocked = true;
+      const btn = document.getElementById("openAdminBtn");
+      btn.classList.remove("hidden");
+      btn.classList.add("inline-flex");
+      renderAdminForm();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Gagal membaca file"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderAdminForm() {
+      const container = document.getElementById("adminProductList");
+      if (!container) return;
+      const filteredAdminProducts = products.filter((p) => p.category === activeCategory);
+      container.innerHTML = filteredAdminProducts.map((p) => `
+        <div class="rounded-xl border border-slate-200 bg-[#FAF9F6] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase text-[#00B4D8]">${escapeHtml(CATEGORY_LABELS[p.category] || p.category)}</span>
+            <button type="button" data-admin-delete="${p.id}" class="text-[10px] font-semibold text-rose-500 hover:underline">Hapus</button>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-lg border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0">
+              ${p.imageUrl ? `<img data-admin-preview="${p.id}" src="${escapeAttr(p.imageUrl)}" alt="${escapeAttr(p.name)}" class="w-full h-full object-cover" />` : `<span data-admin-preview-empty="${p.id}" class="text-[10px] font-bold text-slate-400">${escapeHtml(p.code)}</span>`}
+            </div>
+            <div class="flex-1 min-w-0">
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Nama Produk</label>
+              <input type="text" data-admin-name="${p.id}" value="${escapeAttr(p.name)}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Harga</label>
+              <input type="number" min="0" step="500" data-admin-price="${p.id}" value="${p.price}" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Stok</label>
+              <input type="number" min="0" data-admin-stock="${p.id}" value="${p.stock}" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">ED</label>
+              <input type="text" data-admin-ed="${p.id}" value="${escapeAttr(p.ed)}" class="w-full px-2 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">URL Foto</label>
+            <input type="text" data-admin-photo="${p.id}" value="${escapeAttr(p.imageUrl || "")}" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[10px] font-semibold cursor-pointer hover:border-[#00B4D8]">
+                <span>Upload Foto</span>
+                <input type="file" accept="image/*" data-admin-file="${p.id}" class="hidden" />
+              </label>
+              <button type="button" data-admin-clear-photo="${p.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-[10px] font-semibold text-slate-500 hover:text-rose-600">
+                Hapus Foto
+              </button>
+            </div>
+            <span class="text-[10px] text-slate-400">${p.imageUrl ? "Foto terpasang" : "SVG default"}</span>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-admin-photo]").forEach((input) => {
+        input.addEventListener("input", () => {
+          const id = input.dataset.adminPhoto;
+          const card = input.closest(".rounded-xl");
+          const box = card?.querySelector(".w-14.h-14");
+          const val = input.value.trim();
+          if (box) {
+            box.innerHTML = val
+              ? `<img src="${escapeAttr(val)}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span class=\\'text-[10px] font-bold text-rose-400\\'>ERR</span>'" />`
+              : `<span class="text-[10px] font-bold text-slate-400">SVG</span>`;
+          }
+          const status = card?.querySelector(".text-slate-400:last-child");
+          if (status) status.textContent = val ? "Foto terpasang" : "SVG default";
+          void id;
+        });
+      });
+
+      container.querySelectorAll("[data-admin-clear-photo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.adminClearPhoto;
+          const urlInput = container.querySelector(`[data-admin-photo="${id}"]`);
+          if (urlInput) {
+            urlInput.value = "";
+            urlInput.dispatchEvent(new Event("input"));
+          }
+          showToast("Foto dikosongkan (klik Simpan)");
+        });
+      });
+
+      container.querySelectorAll("[data-admin-file]").forEach((input) => {
+        input.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const id = input.dataset.adminFile;
+          try {
+            const dataUrl = await readFileAsDataURL(file);
+            const urlInput = container.querySelector(`[data-admin-photo="${id}"]`);
+            if (urlInput) {
+              urlInput.value = dataUrl;
+              urlInput.dispatchEvent(new Event("input"));
+            }
+            showToast("Foto siap disimpan");
+          } catch (err) {
+            showToast("Gagal memuat foto");
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-admin-delete]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.adminDelete;
+          products = products.filter((item) => item.id !== id);
+          delete cart[id];
+          renderAdminForm();
+          renderProducts();
+          updateCartUI();
+          showToast("Produk dihapus");
+        });
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("yearText").textContent = String(new Date().getFullYear());
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("admin") === "true") unlockAdmin();
+
+      document.getElementById("bankAccNumber").textContent = BANK_ACCOUNT_INFO;
+
+      renderProducts();
+      updateCartUI();
+
+      document.querySelectorAll(".category-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeCategory = tab.dataset.category;
+          renderProducts();
+        });
+      });
+
+      document.getElementById("openCartBtn").addEventListener("click", () => openDrawer(null, "cartOverlay", "cartDrawer", "right"));
+      document.getElementById("closeCartBtn").addEventListener("click", () => closeDrawer(null, "cartOverlay", "cartDrawer", "right"));
+      document.getElementById("cartOverlay").addEventListener("click", () => closeDrawer(null, "cartOverlay", "cartDrawer", "right"));
+
+      document.getElementById("bundleToggle").addEventListener("change", updateCartUI);
+
+      document.querySelectorAll(".payment-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedPayment = btn.dataset.payment || "QRIS";
+          document.querySelectorAll(".payment-btn").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "payment-btn py-3 px-3 rounded-xl border-2 border-[#0A2540] bg-[#0A2540] text-white text-xs font-bold"
+              : "payment-btn py-3 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 text-xs font-bold";
+          });
+          document.getElementById("bankDetailsBox").classList.toggle("hidden", selectedPayment !== "Transfer Bank");
+        });
+      });
+
+      document.getElementById("copyBankBtn").addEventListener("click", () => {
+        const text = document.getElementById("bankAccNumber").textContent || "";
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("Nomor rekening disalin");
+        } catch (err) {
+          showToast("Gagal menyalin");
+        }
+        document.body.removeChild(temp);
+      });
+
+      document.getElementById("checkoutBtn").addEventListener("click", handleCheckout);
+
+      // Admin PIN & Drawer
+      const pinModal = document.getElementById("pinModal");
+      const pinInput = document.getElementById("pinInput");
+      const pinError = document.getElementById("pinError");
+
+      document.getElementById("adminDotTrigger").addEventListener("click", () => {
+        if (isAdminUnlocked) {
+          renderAdminForm();
+          openDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left");
+          return;
+        }
+        pinError.classList.add("hidden");
+        pinInput.value = "";
+        pinModal.classList.remove("hidden");
+        pinModal.classList.add("flex");
+        setTimeout(() => pinInput.focus(), 80);
+      });
+
+      document.getElementById("closePinBtn").addEventListener("click", () => {
+        pinModal.classList.add("hidden");
+        pinModal.classList.remove("flex");
+      });
+
+      document.getElementById("pinForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (pinInput.value.trim() === ADMIN_PIN) {
+          pinModal.classList.add("hidden");
+          pinModal.classList.remove("flex");
+          unlockAdmin();
+          openDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left");
+        } else {
+          pinError.classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        if (!isAdminUnlocked) return;
+        renderAdminForm();
+        openDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left");
+      });
+
+      document.getElementById("adminCloseBtn").addEventListener("click", () => closeDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left"));
+      document.getElementById("adminBackdrop").addEventListener("click", () => closeDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left"));
+
+      document.getElementById("newProdFile").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          pendingNewImageData = await readFileAsDataURL(file);
+          document.getElementById("newProdPreviewLabel").textContent = `File: ${file.name}`;
+        } catch (err) {
+          pendingNewImageData = "";
+          showToast("Gagal membaca foto");
+        }
+      });
+
+      document.getElementById("addProductBtn").addEventListener("click", () => {
+        const category = document.getElementById("newProdCategory").value;
+        const name = document.getElementById("newProdName").value.trim();
+        const price = Math.max(0, parseInt(document.getElementById("newProdPrice").value || String(DEFAULT_UNIT_PRICE), 10) || DEFAULT_UNIT_PRICE);
+        const stock = Math.max(0, parseInt(document.getElementById("newProdStock").value || "0", 10) || 0);
+        const ed = document.getElementById("newProdEd").value.trim() || "Ready Stock";
+        const urlVal = document.getElementById("newProdUrl").value.trim();
+        const finalImage = pendingNewImageData || urlVal;
+
+        if (!name) {
+          showToast("Isi nama produk dulu");
+          return;
+        }
+
+        products.unshift({
+          id: `${category}-${Date.now()}`,
+          category,
+          name,
+          benefit: `${CATEGORY_LABELS[category]} Pick`,
+          price,
+          bundleEligible: category === "korea" && price === DEFAULT_UNIT_PRICE,
+          accent: category === "korea" ? "#00B4D8" : category === "thailand" ? "#0F766E" : "#0A2540",
+          softBg: "#E6F7FB",
+          stock,
+          ed,
+          imageUrl: finalImage,
+          code: category.slice(0, 2).toUpperCase(),
+        });
+
+        saveProducts();
+        activeCategory = category;
+        renderProducts();
+        renderAdminForm();
+
+        document.getElementById("newProdName").value = "";
+        document.getElementById("newProdUrl").value = "";
+        document.getElementById("newProdFile").value = "";
+        document.getElementById("newProdPreviewLabel").textContent = "";
+        pendingNewImageData = "";
+        showToast(`Ditambahkan ke ${CATEGORY_LABELS[category]}`);
+      });
+
+      document.getElementById("adminSaveBtn").addEventListener("click", () => {
+        products = products.map((p) => {
+          const nameEl = document.querySelector(`[data-admin-name="${p.id}"]`);
+          if (!nameEl) return p;
+          const priceEl = document.querySelector(`[data-admin-price="${p.id}"]`);
+          const stockEl = document.querySelector(`[data-admin-stock="${p.id}"]`);
+          const edEl = document.querySelector(`[data-admin-ed="${p.id}"]`);
+          const photoEl = document.querySelector(`[data-admin-photo="${p.id}"]`);
+          const price = Math.max(0, parseInt(priceEl?.value || String(p.price), 10) || 0);
+          return {
+            ...p,
+            name: (nameEl?.value || p.name).trim(),
+            price,
+            bundleEligible: p.category === "korea" && price === DEFAULT_UNIT_PRICE,
+            stock: Math.max(0, parseInt(stockEl?.value || "0", 10) || 0),
+            ed: (edEl?.value || p.ed).trim(),
+            imageUrl: (photoEl?.value || "").trim(),
+          };
+        });
+        saveProducts();
+        renderProducts();
+        renderAdminForm();
+        updateCartUI();
+        closeDrawer("adminDrawerRoot", "adminBackdrop", "adminPanel", "left");
+        showToast("Perubahan disimpan");
+      });
+
+      document.getElementById("adminResetBtn").addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        LEGACY_STORAGE_KEYS.forEach((k) => localStorage.removeItem(k));
+        products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+        cart = {};
+        renderProducts();
+        renderAdminForm();
+        updateCartUI();
+        showToast("Direset ke default");
+      });
+
+      document.getElementById("adminExportBtn").addEventListener("click", () => {
+        try {
+          const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "jastip-shop-catalog.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("Backup JSON diunduh");
+        } catch (err) {
+          showToast("Gagal export JSON");
+        }
+      });
+
+      document.getElementById("adminDownloadHtmlBtn").addEventListener("click", () => {
+        try {
+          const serializedProducts = JSON.stringify(products, null, 2).replace(/<\/script>/gi, "<\\/script>");
+          const clone = document.documentElement.cloneNode(true);
+
+          // Ensure exported HTML starts with drawers/modals closed
+          clone.querySelector("#adminBackdrop")?.classList.add("hidden");
+          clone.querySelector("#adminDrawerRoot")?.classList.add("hidden");
+          clone.querySelector("#adminPanel")?.classList.add("-translate-x-full");
+          clone.querySelector("#cartOverlay")?.classList.add("hidden");
+          clone.querySelector("#cartDrawer")?.classList.add("translate-x-full");
+          clone.querySelector("#pinModal")?.classList.add("hidden");
+          clone.querySelector("#pinModal")?.classList.remove("flex");
+          clone.querySelector("body")?.classList.remove("overflow-hidden");
+
+          clone.querySelectorAll("script").forEach((s) => {
+            if (!s.src) {
+              const updated = s.textContent.replace(
+                /const DEFAULT_PRODUCTS = \[[\s\S]*?\n    \];/,
+                `const DEFAULT_PRODUCTS = ${serializedProducts};`
+              );
+              s.textContent = updated;
+            }
+          });
+          const htmlOut = "<!DOCTYPE html>\n" + clone.outerHTML;
+          const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast("index.html resmi terunduh");
+        } catch (err) {
+          showToast("Gagal membuat HTML resmi");
+        }
+      });
+
+      document.getElementById("adminImportInput").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!Array.isArray(parsed) || parsed.length === 0) {
+            showToast("Format JSON tidak valid");
+            return;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          products = loadProducts();
+          cart = {};
+          renderProducts();
+          renderAdminForm();
+          updateCartUI();
+          showToast("Backup JSON berhasil di-import");
+        } catch (err) {
+          showToast("Gagal membaca file JSON");
+        } finally {
+          e.target.value = "";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
