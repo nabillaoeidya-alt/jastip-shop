@@ -132,6 +132,7 @@
           >
             Jastip Malaysia
           </button>
+          <span id="customCategoryTabs" class="inline-flex flex-wrap items-center gap-1.5"></span>
         </div>
 
         <!-- Search Bar -->
@@ -230,6 +231,10 @@
 
       <!-- Store Settings -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Deskripsi di Bawah Judul (Hero)</label>
+          <input id="adminHeroSubtitle" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Open Jastip</label>
           <input id="adminSummaryOpenDate" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
@@ -245,6 +250,15 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Status Toko</label>
           <input id="adminSummaryStatus" type="text" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm" />
+        </div>
+      </div>
+
+      <!-- Add Category -->
+      <div class="rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#0A2540]">Tambah Kategori Baru</div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="newCategoryLabel" type="text" placeholder="Contoh: Jastip Jepang / Snack" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm" />
+          <button id="addCategoryBtn" type="button" class="px-4 py-2 rounded-xl bg-[#0A2540] text-white text-xs font-semibold">Tambah Kategori</button>
         </div>
       </div>
 
@@ -406,11 +420,24 @@
     };
 
     const DEFAULT_SETTINGS = {
+      heroSubtitle: "Pilihan skincare, snack, dan perlengkapan harian terkurasi dari Korea, Thailand, dan Malaysia dengan harga transparan.",
       openDate: "15 Jan 2027",
       status: "Open PO",
       waNumber: "6281234567890",
       bankAccount: "BCA 1234567890 a.n. Jastip Shop"
     };
+
+    function slugifyCategory(label) {
+      return String(label || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || `cat-${Date.now()}`;
+    }
+
+    function getCategoryLabel(cat) {
+      const defaults = { korea: "Jastip Korea", thailand: "Jastip Thailand", malaysia: "Jastip Malaysia" };
+      return state.settings?.customCategories?.[cat] || defaults[cat] || cat;
+    }
 
     /* BAKED_STATE_SLOT */
     let state = loadState();
@@ -440,23 +467,30 @@
         if (!raw) {
           return {
             products: structuredClone(baseProducts),
-            settings: { ...baseSettings }
+            settings: { ...baseSettings, customCategories: { ...(baseSettings.customCategories || {}) } }
           };
         }
         const parsed = JSON.parse(raw);
-        const mergedProducts = {
-          korea: Array.isArray(parsed.products?.korea) && parsed.products.korea.length ? parsed.products.korea : structuredClone(baseProducts.korea || []),
-          thailand: Array.isArray(parsed.products?.thailand) && parsed.products.thailand.length ? parsed.products.thailand : structuredClone(baseProducts.thailand || []),
-          malaysia: Array.isArray(parsed.products?.malaysia) ? parsed.products.malaysia : structuredClone(baseProducts.malaysia || [])
+        const mergedProducts = { ...structuredClone(baseProducts), ...(parsed.products || {}) };
+        Object.keys(mergedProducts).forEach((k) => {
+          if (!Array.isArray(mergedProducts[k])) mergedProducts[k] = [];
+        });
+        const mergedSettings = {
+          ...baseSettings,
+          ...(parsed.settings || {}),
+          customCategories: {
+            ...(baseSettings.customCategories || {}),
+            ...((parsed.settings && parsed.settings.customCategories) || {})
+          }
         };
         return {
           products: mergedProducts,
-          settings: { ...baseSettings, ...(parsed.settings || {}) }
+          settings: mergedSettings
         };
       } catch {
         return {
           products: structuredClone(baseProducts),
-          settings: { ...baseSettings }
+          settings: { ...baseSettings, customCategories: { ...(baseSettings.customCategories || {}) } }
         };
       }
     }
@@ -484,6 +518,22 @@
     }
 
     function updateTabsUI() {
+      const customWrap = document.getElementById("customCategoryTabs");
+      const customEntries = Object.entries(state.settings.customCategories || {});
+      customWrap.innerHTML = customEntries.map(([key, label]) => `
+        <button
+          type="button"
+          role="tab"
+          data-category="${key}"
+          aria-selected="${activeCategory === key}"
+          class="category-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-[#0A2540]"
+        >
+          ${label}
+        </button>
+      `).join("");
+
+      bindCategoryTabListeners();
+
       document.querySelectorAll(".category-tab").forEach((tab) => {
         const isActive = tab.dataset.category === activeCategory;
         tab.setAttribute("aria-selected", String(isActive));
@@ -491,9 +541,36 @@
           ? "category-tab px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all bg-[#0A2540] text-white shadow-xs"
           : "category-tab px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-[#0A2540]";
       });
+
+      const select = document.getElementById("newProdCategory");
+      if (select) {
+        const baseOptions = [
+          ["korea", "Korea"],
+          ["thailand", "Thailand"],
+          ["malaysia", "Malaysia"],
+          ...customEntries
+        ];
+        const prev = select.value || activeCategory;
+        select.innerHTML = baseOptions.map(([val, label]) => `<option value="${val}">${label}</option>`).join("");
+        select.value = baseOptions.some(([val]) => val === prev) ? prev : "korea";
+      }
+    }
+
+    function bindCategoryTabListeners() {
+      document.querySelectorAll(".category-tab").forEach((tab) => {
+        if (tab.dataset.bound) return;
+        tab.dataset.bound = "1";
+        tab.addEventListener("click", () => {
+          activeCategory = tab.dataset.category;
+          updateTabsUI();
+          renderProducts();
+          if (isAdminUnlocked) renderAdminProducts();
+        });
+      });
     }
 
     function renderSettings() {
+      document.getElementById("heroSubtitle").textContent = state.settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle;
       document.getElementById("summaryOpenDate").textContent = state.settings.openDate;
       document.getElementById("summaryStatus").textContent = state.settings.status;
       document.getElementById("footerWaText").textContent = "by billa";
@@ -585,6 +662,7 @@
     function closeCart() { document.getElementById("cartDrawer").classList.add("hidden"); }
 
     function openAdminModal() {
+      document.getElementById("adminHeroSubtitle").value = state.settings.heroSubtitle || DEFAULT_SETTINGS.heroSubtitle;
       document.getElementById("adminSummaryOpenDate").value = state.settings.openDate;
       document.getElementById("adminWaNumber").value = state.settings.waNumber;
       document.getElementById("adminBankAccount").value = state.settings.bankAccount;
@@ -603,7 +681,8 @@
     }
 
     function renderAdminProducts() {
-      const categories = ["korea", "thailand", "malaysia"];
+      const customKeys = Object.keys(state.settings.customCategories || {});
+      const categories = ["korea", "thailand", "malaysia", ...customKeys];
       const allItems = categories.flatMap((cat) =>
         (state.products[cat] || []).map((item, idx) => ({ cat, idx, item }))
       );
@@ -616,7 +695,7 @@
 
       document.getElementById("adminProductsList").innerHTML = allItems.map(({ cat, idx, item }) => `
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-xl border border-slate-200 p-2.5 text-xs">
-          <span class="sm:col-span-2 px-2 py-1 rounded-lg bg-slate-100 text-[#0A2540] font-semibold uppercase text-center">${cat}</span>
+          <span class="sm:col-span-2 px-2 py-1 rounded-lg bg-slate-100 text-[#0A2540] font-semibold uppercase text-center">${getCategoryLabel(cat)}</span>
           <input data-cat="${cat}" data-idx="${idx}" data-field="name" value="${item.name}" class="admin-prod-input sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-slate-200" />
           <input data-cat="${cat}" data-idx="${idx}" data-field="price" type="number" max="${MAX_PRODUCT_PRICE}" value="${item.price}" class="admin-prod-input sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200" />
           <input data-cat="${cat}" data-idx="${idx}" data-field="stock" type="number" min="0" value="${item.stock}" class="admin-prod-input sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200" />
@@ -645,13 +724,24 @@
     }
 
     // Event Listeners
-    document.querySelectorAll(".category-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        activeCategory = tab.dataset.category;
-        updateTabsUI();
-        renderProducts();
-        if (isAdminUnlocked) renderAdminProducts();
-      });
+    bindCategoryTabListeners();
+
+    document.getElementById("addCategoryBtn").addEventListener("click", () => {
+      const input = document.getElementById("newCategoryLabel");
+      const label = (input.value || "").trim();
+      if (!label) return;
+      const key = slugifyCategory(label);
+      state.settings.customCategories = {
+        ...(state.settings.customCategories || {}),
+        [key]: label
+      };
+      if (!Array.isArray(state.products[key])) state.products[key] = [];
+      input.value = "";
+      activeCategory = key;
+      saveState();
+      updateTabsUI();
+      renderProducts();
+      renderAdminProducts();
     });
 
     document.getElementById("searchInput").addEventListener("input", renderProducts);
@@ -753,11 +843,13 @@
 
     document.getElementById("adminSaveBtn").addEventListener("click", () => {
       collectAdminProducts();
+      state.settings.heroSubtitle = document.getElementById("adminHeroSubtitle").value.trim() || DEFAULT_SETTINGS.heroSubtitle;
       state.settings.openDate = document.getElementById("adminSummaryOpenDate").value.trim() || DEFAULT_SETTINGS.openDate;
       state.settings.waNumber = document.getElementById("adminWaNumber").value.trim() || DEFAULT_SETTINGS.waNumber;
       state.settings.bankAccount = document.getElementById("adminBankAccount").value.trim() || DEFAULT_SETTINGS.bankAccount;
       state.settings.status = document.getElementById("adminSummaryStatus").value.trim() || DEFAULT_SETTINGS.status;
       saveState();
+      updateTabsUI();
       renderSettings();
       renderProducts();
       closeAdminModal();
