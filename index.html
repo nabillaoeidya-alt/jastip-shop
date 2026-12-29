@@ -84,10 +84,6 @@
             <span id="summaryOpenDate" class="font-semibold text-[#0A2540]">15 Jan 2027</span>
           </div>
           <div class="flex items-center justify-between text-sm">
-            <span class="text-slate-500">Estimasi Pengiriman</span>
-            <span id="summaryEta" class="font-semibold text-[#0A2540]">7–14 Hari</span>
-          </div>
-          <div class="flex items-center justify-between text-sm">
             <span class="text-slate-500">Status</span>
             <span id="summaryStatus" class="font-semibold text-emerald-700">Open PO</span>
           </div>
@@ -281,6 +277,7 @@
             <button id="fillNewProdPriceBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-semibold">Isi ke Form Baru</button>
             <button id="applyConvertToCategoryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#00B4D8] text-[#0A2540] font-semibold">Terapkan ke Kategori Aktif</button>
           </div>
+          <span id="convertStatusText" class="hidden"></span>
         </div>
       </div>
 
@@ -630,14 +627,14 @@
             </div>
             <div class="flex items-center justify-between pt-2 border-t border-slate-100">
               <span class="font-bold text-sm text-[#0A2540]">${formatIDR(item.price)}</span>
-          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div class="flex items-center gap-3">
-              <div id="convertPreviewText" class="font-semibold text-[#0A2540]">Estimasi: Rp0</div>
-              <span id="convertStatusText" class="text-emerald-700 font-medium hidden"></span>
-            </div>
-            <div class="flex gap-2">
-              <button id="fillNewProdPriceBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 font-semibold">Isi ke Form Baru</button>
-              <button id="applyConvertToCategoryBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#00B4D8] text-[#0A2540] font-semibold">Terapkan ke Kategori Aktif</button>
+              <button
+                type="button"
+                onclick="addToCart('${item.id}')"
+                ${item.stock <= 0 ? "disabled" : ""}
+                class="px-4 py-2 rounded-full text-xs font-semibold transition ${item.stock <= 0 ? "bg-slate-100 text-slate-400 cursor-not-allowed" : "bg-[#0A2540] text-white hover:bg-[#13385c]"}"
+              >
+                ${item.stock <= 0 ? "Habis" : "Tambah"}
+              </button>
             </div>
           </div>
         </article>
@@ -818,7 +815,14 @@
     document.getElementById("closeAdminBtn").addEventListener("click", closeAdminModal);
 
     document.getElementById("convertCurrency").addEventListener("change", (e) => {
-      document.getElementById("convertRate").value = CURRENCY_RATES_TO_IDR[e.target.value] || 11.5;
+      const currency = e.target.value;
+      document.getElementById("convertRate").value = CURRENCY_RATES_TO_IDR[currency] || 11.5;
+      const matchedCat = Object.keys(CATEGORY_CURRENCY_MAP).find((k) => CATEGORY_CURRENCY_MAP[k] === currency);
+      if (matchedCat) {
+        activeCategory = matchedCat;
+        updateTabsUI();
+        renderProducts();
+      }
       computeConvertedPrice();
     });
     ["convertForeignPrice", "convertRate", "convertFee"].forEach((id) => {
@@ -840,7 +844,10 @@
         }
         return;
       }
-      const targetCat = Array.isArray(state.products[activeCategory]) ? activeCategory : "korea";
+      const currency = document.getElementById("convertCurrency").value;
+      const targetCat = Object.keys(CATEGORY_CURRENCY_MAP).find((k) => CATEGORY_CURRENCY_MAP[k] === currency) || activeCategory;
+      activeCategory = targetCat;
+      updateTabsUI();
       const list = state.products[targetCat] || [];
       if (!list.length) {
         if (statusEl) {
@@ -858,7 +865,7 @@
       renderAdminProducts();
       renderProducts();
       if (statusEl) {
-        statusEl.textContent = `Diterapkan ke ${list.length} item (${formatIDR(converted)}).`;
+        statusEl.textContent = `Diterapkan ke ${getCategoryLabel(targetCat)} (${list.length} item, ${formatIDR(converted)}).`;
         statusEl.className = "text-emerald-700 font-medium";
         statusEl.classList.remove("hidden");
       }
